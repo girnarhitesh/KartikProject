@@ -21,6 +21,8 @@ export const site = {
   },
   pages: {
     home: '/',
+    about: '/about.html',
+    contact: '/contact.html',
     terms: '/terms-and-conditions.html',
     privacy: '/privacy-policy.html',
   },

@@ -14,6 +14,8 @@ export default function Footer() {
         <div className="footer-row">
           <span>© {new Date().getFullYear()} Karimnagar Gold Rate. All rights reserved.</span>
           <span className="footer-links">
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
             <a href="/terms-and-conditions.html">Terms &amp; Conditions</a>
             <a href="/privacy-policy.html">Privacy Policy</a>
           </span>

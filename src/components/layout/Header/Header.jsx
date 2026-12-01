@@ -3,6 +3,8 @@ import { navLinks } from '../../../data/navLinks'
 import './Header.css'
 
 const legalLinks = [
+  { href: '/about.html', label: 'About' },
+  { href: '/contact.html', label: 'Contact' },
   { href: '/terms-and-conditions.html', label: 'Terms & Conditions' },
   { href: '/privacy-policy.html', label: 'Privacy Policy' },
 ]
