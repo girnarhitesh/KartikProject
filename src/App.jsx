@@ -8,7 +8,6 @@ import ChartSection from './sections/Chart'
 import CtaSection from './sections/Cta'
 import FaqSection from './sections/Faq'
 import Hero from './sections/Hero'
-import InvestmentSection from './sections/Investment'
 import RatesSection from './sections/Rates'
 
 function AppShell() {
@@ -23,7 +22,6 @@ function AppShell() {
         <RatesSection />
         <CalculatorSection />
         <ChartSection />
-        <InvestmentSection />
         <FaqSection />
         <CtaSection />
       </main>

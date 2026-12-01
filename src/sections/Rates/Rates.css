@@ -90,6 +90,14 @@
   line-height: 1.5;
 }
 
+.rate-spot-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 720px;
+}
+
 @media (max-width: 800px) {
   .rates {
     grid-template-columns: 1fr 1fr;

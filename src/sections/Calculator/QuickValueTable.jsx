@@ -4,7 +4,7 @@ import { useGoldRates } from '../../hooks/useGoldRates'
 import { formatMoney } from '../../utils/format'
 
 export default function QuickValueTable({ quantities = tableQuantities }) {
-  const { rate22, rate24 } = useGoldRates()
+  const { rate22, rate24, ratesAvailable } = useGoldRates()
 
   return (
     <Panel className="quick-table-panel">
@@ -22,8 +22,8 @@ export default function QuickValueTable({ quantities = tableQuantities }) {
             {quantities.map((g) => (
               <tr key={g}>
                 <td>{g}g</td>
-                <td>{formatMoney(g * rate22)}</td>
-                <td>{formatMoney(g * rate24)}</td>
+                <td>{ratesAvailable ? formatMoney(g * rate22) : '—'}</td>
+                <td>{ratesAvailable ? formatMoney(g * rate24) : '—'}</td>
               </tr>
             ))}
           </tbody>

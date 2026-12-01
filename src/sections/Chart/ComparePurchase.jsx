@@ -5,13 +5,13 @@ import { useGoldRates } from '../../hooks/useGoldRates'
 import { formatMoney, toAmount } from '../../utils/format'
 
 export default function ComparePurchase({ defaultQuantity = 10 }) {
-  const { rate22, rate24 } = useGoldRates()
+  const { rate22, rate24, ratesAvailable } = useGoldRates()
   const [quantity, setQuantity] = useState(String(defaultQuantity))
   const grams = toAmount(quantity)
 
   const values = [
-    { label: '22K value', value: formatMoney(grams * rate22) },
-    { label: '24K value', value: formatMoney(grams * rate24) },
+    { label: '22K value', value: ratesAvailable ? formatMoney(grams * rate22) : 'Rate unavailable' },
+    { label: '24K value', value: ratesAvailable ? formatMoney(grams * rate24) : 'Rate unavailable' },
   ]
 
   return (

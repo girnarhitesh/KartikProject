@@ -91,14 +91,14 @@ const options = {
   },
 }
 
-export default function GoldPriceChart({ purity = 22 }) {
+export default function GoldPriceChart({ purity = 24, baseRate }) {
   const data = useMemo(
     () => ({
       labels: chartLabels,
       datasets: [
         {
           label: 'Illustrative ₹/gram',
-          data: getChartSeries(purity),
+          data: getChartSeries(purity, baseRate),
           borderColor: '#ff693d',
           backgroundColor: (context) => {
             const chart = context.chart
@@ -121,12 +121,12 @@ export default function GoldPriceChart({ purity = 22 }) {
         },
       ],
     }),
-    [purity],
+    [purity, baseRate],
   )
 
   return (
     <div className="chart-wrap">
-      <Line key={purity} data={data} options={options} />
+      <Line key={`${purity}-${baseRate}`} data={data} options={options} />
     </div>
   )
 }

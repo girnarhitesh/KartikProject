@@ -8,13 +8,14 @@ import { purityOptions, quickQuantities } from '../../data/quickOptions'
 import { useGoldRates } from '../../hooks/useGoldRates'
 import { formatGrams, formatMoney, toAmount } from '../../utils/format'
 
-export default function GoldToMoney({ defaultPurity = 22, defaultQuantity = 10 }) {
-  const { rateFor } = useGoldRates()
+export default function GoldToMoney({ defaultPurity = 24, defaultQuantity = 10 }) {
+  const { rateFor, ratesAvailable } = useGoldRates()
   const [purity, setPurity] = useState(defaultPurity)
   const [quantity, setQuantity] = useState(String(defaultQuantity))
 
   const grams = toAmount(quantity)
   const rate = rateFor(purity)
+  const value = ratesAvailable && rate ? grams * rate : null
 
   return (
     <Panel className="calc-box">
@@ -33,10 +34,14 @@ export default function GoldToMoney({ defaultPurity = 22, defaultQuantity = 10 }
       <QuickPicks options={quickQuantities} onPick={(value) => setQuantity(String(value))} />
       <ResultBox
         label="Approximate gold value"
-        value={formatMoney(grams * rate)}
-        detail={`${formatGrams(grams)} × ${formatMoney(rate)} per gram, before additional charges.`}
+        value={value == null ? 'Rate unavailable' : formatMoney(value)}
+        detail={
+          value == null
+            ? 'Live gold rate is unavailable right now.'
+            : `${formatGrams(grams)} × ${formatMoney(rate)} per gram, before additional charges.`
+        }
         rows={[
-          { label: 'Rate per gram', value: formatMoney(rate) },
+          { label: 'Rate per gram', value: value == null ? '—' : formatMoney(rate) },
           { label: 'Quantity', value: formatGrams(grams) },
         ]}
       />
